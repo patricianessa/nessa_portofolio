@@ -58,7 +58,7 @@ export function SectionContent({ windowId }: SectionContentProps) {
               <div className="education-content">
                 <h4>{profile.education.school}</h4>
                 <p>{profile.education.degree} · Information Systems</p>
-                <dl><div><dt>GPA</dt><dd>{profile.education.gpa}</dd></div><div><dt>Expected graduation</dt><dd>{profile.education.expectedGraduation}</dd></div></dl>
+                <dl><div><dt>GPA</dt><dd>{profile.education.gpa}</dd></div></dl>
                 <p className="supporting-copy">{profile.education.additional}</p>
               </div>
             </div>

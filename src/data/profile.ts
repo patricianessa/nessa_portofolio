@@ -8,7 +8,7 @@ export const profile = {
   availabilityStatus: "Open to opportunities",
   collaborationStatus: "Available for collaboration",
   about:
-    "I’m an Information Systems student based in Jakarta, focused on data analysis, enterprise systems, and building practical technical solutions.",
+    "I’m an Information Systems graduate based in Jakarta, focused on data analysis, enterprise systems, and building practical technical solutions.",
   highlights: [
     {
       title: "Data Engineering",
@@ -35,7 +35,6 @@ export const profile = {
     school: 'Universitas Pembangunan Nasional "Veteran" Jakarta',
     degree: "Bachelor of Computer Science",
     gpa: "3.75 / 4.00",
-    expectedGraduation: "October 2026",
     additional:
       "Participated in the Student Creativity Program and qualified at the university level.",
   },

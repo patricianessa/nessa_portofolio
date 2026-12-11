@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Home, FolderOpen, Briefcase, User, Mail } from "lucide-react";
+import { LiquidGlass } from "./LiquidGlass";
 
 const items = [
   { id: "home", label: "Home", icon: Home },
@@ -14,7 +15,8 @@ export type SectionId = typeof items[number]["id"];
 export function Dock({ activeSection }: { activeSection: SectionId }) {
   const reduced = useReducedMotion();
   return (
-    <nav className="dock-shell glass" aria-label="Portfolio sections">
+    <nav className="dock-shell liquid-glass" aria-label="Portfolio sections">
+      <LiquidGlass radius={38} strong />
       {items.map(({ id, label, icon: Icon }) => (
         <a key={id} href={`#${id}`} className={`dock-item ${activeSection === id ? "is-active" : ""}`} aria-current={activeSection === id ? "location" : undefined}>
           {activeSection === id && <motion.span className="dock-active" layoutId="dock-active" transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }} />}

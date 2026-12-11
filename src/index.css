@@ -71,8 +71,6 @@ h1 .hero-greeting { display: block; color: var(--ink); }
 .hero-practice { display: inline-block; position: relative; }
 .hero-underline { position: absolute; width: 100%; height: 14px; left: 0; bottom: -11px; color: #b09acb; }
 .hero-portrait-depth { position: relative; transform-style: preserve-3d; }
-.hero-code-chip { position: absolute; top: 72px; right: -20px; display: flex; align-items: center; gap: 10px; padding: 15px 18px; border-radius: 16px; font: 12px ui-monospace, SFMono-Regular, Consolas, monospace; color: #5a4379; }
-.hero-code-chip svg { color: var(--accent); }
 .hero-lead { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.65; letter-spacing: -.02em; margin-top: 28px; }
 .hero-description { color: var(--muted); font-size: 15px; line-height: 1.85; max-width: 450px; margin-top: 18px; }
 .hero-description strong { font-weight: 600; color: var(--ink); }
@@ -92,22 +90,46 @@ h1 .hero-greeting { display: block; color: var(--ink); }
 .portrait-surface img { position: absolute; height: 94%; width: 100%; object-fit: contain; object-position: center bottom; bottom: 0; filter: drop-shadow(0 14px 16px #4737561c); }
 .glass { background: radial-gradient(ellipse at calc(50% + var(--pointer-x, 0) * 40%) calc(30% + var(--pointer-y, 0) * 30%), #ffffffe0, #ffffff45 65%), #f2edf84d; border: 1px solid #ffffffc9; box-shadow: 0 14px 35px #39284d1c, 0 3px 8px #39284d0a, inset 0 1px 1px #ffffff, inset 1px 0 1px #ffffffb3, inset -1px -2px 3px #9a84b31c; backdrop-filter: blur(24px) saturate(175%); -webkit-backdrop-filter: blur(24px) saturate(175%); }
 .glass::before { content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none; background: linear-gradient(135deg, white, #ffffff1a 35%, #ffffffa6 65%, #ad98cb4d); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude; }
-.portrait-caption { position: absolute; left: -22px; bottom: 61px; display: flex; align-items: center; gap: 11px; padding: 15px 19px; border-radius: 18px; font-size: 12px; font-weight: 600; }
+.portrait-caption { position: absolute; bottom: 61px; left: -22px; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 16px; border-radius: 100px; color: var(--ink); font-size: 12px; font-weight: 600; }
+.portrait-caption:hover { color: var(--accent); }
 .availability-dot { display: inline-block; width: 7px; height: 7px; flex-shrink: 0; background: #397e63; border-radius: 100%; }
 .portrait-note { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 17px; font-size: 11px; color: var(--muted); }
 .portrait-note strong { font-weight: 600; color: var(--ink); }
-.hero-bottom { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding-block: 32px; margin-top: 35px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.hero-bottom { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-end; padding-block: 32px; margin-top: 35px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 .hero-bottom a { display: flex; gap: 9px; align-items: center; min-height: 32px; }
 
 /* Navigation is a material layer, not a second content surface. */
-.dock-shell { position: fixed; z-index: 50; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; align-items: stretch; gap: 4px; padding: 7px; border-radius: 25px; max-width: calc(100% - 24px); }
-.dock-shell::after { content: ''; position: absolute; inset: 3px; border-radius: inherit; pointer-events: none; background: radial-gradient(ellipse at calc(50% + var(--pointer-x, 0) * 45%) 0%, #ffffffc4, transparent 65%); }
-.dock-shell > .dock-item { z-index: 1; }
-.dock-item { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; min-width: 76px; min-height: 62px; color: #625a72; border-radius: 19px; transition: color .2s; }
+.dock-shell {
+  position: fixed;
+  z-index: 50;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  padding: 7px;
+  border-radius: 100px;
+  max-width: calc(100% - 24px);
+}
+:where(.liquid-glass) { position: relative; }
+.liquid-glass { isolation: isolate; }
+.liquid-glass-layer { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.liquid-glass-layer .glass-surface { color-scheme: light; }
+.liquid-glass-layer .glass-surface--svg { box-shadow: inset 0 1px 3px #ffffffbd, inset 0 -2px 7px #6954784d, 0 6px 18px #34284224; }
+.liquid-glass-layer .glass-surface--fallback { background: linear-gradient(155deg, #ffffffe0, #efe8f7cc); }
+@media (max-width: 600px) {
+  .dock-shell .glass-surface--svg { background: #f9f5fbe0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass-layer .glass-surface { transition: none; }
+}
+.button.liquid-glass:hover { color: var(--accent); }
+.dock-item { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; min-width: 76px; min-height: 62px; color: #514961; border-radius: 100px; transition: color .2s; }
 .dock-item > svg { transition: transform .25s var(--ease); }
 .dock-item > span:not(.dock-active) { font-size: 10px; font-weight: 600; }
 .dock-item.is-active { color: #6236a8; }
-.dock-active { position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, #ffffffdc, #d9c9ee70); border: 1px solid #ffffffe6; border-radius: inherit; box-shadow: inset 0 2px 2px #fff, inset 0 -2px 4px #9670c42b, 0 4px 10px #37204712; }
+.dock-active { position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, #ffffffb3, #d2bdeb61); border-radius: inherit; box-shadow: inset 0 1px 1px #fff9; }
 @media (hover: hover) and (pointer: fine) {
   .dock-item:hover > svg { transform: translateY(-4px) scale(1.2); }
   .dock-item:hover { color: #6236a8; }
@@ -224,7 +246,6 @@ dd { margin: 6px 0 0; font-size: 15px; font-weight: 600; }
   .hero { column-gap: 40px; padding-top: 40px; grid-template-columns: 1.2fr 1fr; }
   h1 { font-size: 49px; }
   .portrait-surface { height: 420px; }
-  .hero-code-chip { top: -24px; right: 12px; }
   .project-summary { grid-template-columns: 90px 1fr auto; gap: 22px; }
   .project-symbol { min-height: 106px; }
   .project-detail-inner { margin-left: 112px; }
@@ -241,8 +262,7 @@ dd { margin: 6px 0 0; font-size: 15px; font-weight: 600; }
   .hero-actions { gap: 8px; margin-top: 24px; }
   .hero-actions .button { padding-inline: 14px; font-size: 12px; }
   .portrait-surface { height: 360px; border-radius: 105px 105px 25px 25px; }
-  .hero-code-chip { right: 8px; padding: 11px 12px; font-size: 10px; gap: 7px; }
-  .portrait-caption { left: -12px; padding: 12px; font-size: 10px; gap: 8px; }
+  .portrait-caption { left: -12px; bottom: 75px; }
   .portrait-note { flex-direction: column; align-items: start; gap: 4px; }
   .hero-bottom { margin-top: 20px; }
   .page-section { padding-top: 70px; }
@@ -281,14 +301,13 @@ dd { margin: 6px 0 0; font-size: 15px; font-weight: 600; }
   .hero-visual { width: min(100% - 24px, 360px); margin: 30px auto 0; padding-bottom: 16px; }
   .portrait-surface { height: 330px; border-radius: 110px 110px 24px 24px; }
   .portrait-surface img { height: 98%; }
-  .hero-code-chip { right: 4px; }
+  .portrait-caption { bottom: 39px; }
   .hero-underline { bottom: -8px; height: 10px; }
-  .portrait-caption { bottom: 54px; left: -12px; padding: 13px 16px; font-size: 11px; }
   .portrait-note { flex-direction: row; font-size: 10px; }
   .hero-bottom { margin-top: 18px; padding-block: 18px; font-size: 10px; gap: 16px; }
   .hero-bottom a { gap: 5px; }
-  .dock-shell { bottom: max(10px, env(safe-area-inset-bottom)); padding: 6px; border-radius: 23px; gap: 0; width: max-content; }
-  .dock-item { padding: 9px 10px; min-width: 0; width: 62px; min-height: 59px; gap: 6px; border-radius: 17px; }
+  .dock-shell { bottom: max(10px, env(safe-area-inset-bottom)); padding: 6px; gap: 0; width: max-content; }
+  .dock-item { padding: 9px 10px; min-width: 0; width: 62px; min-height: 59px; gap: 6px; }
   .dock-item > span:not(.dock-active) { font-size: 9px; }
   .dock-item svg { width: 19px; height: 19px; }
   .page-section { padding-top: 60px; scroll-margin-top: 20px; }
